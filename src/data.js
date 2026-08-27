@@ -4,6 +4,12 @@ export function assetPath(path) {
   return `${baseUrl}${path.replace(/^\/+/, "")}`;
 }
 
+function projectPagePaths(folder, count) {
+  return Array.from({ length: count }, (_, index) =>
+    assetPath(`project-pages/${folder}/${String(index + 1).padStart(2, "0")}.jpg`)
+  );
+}
+
 export const profile = {
   name: "邹佳文",
   englishName: "Zou Jiawen",
@@ -24,6 +30,7 @@ export const projects = [
     time: "2023.02 - 2024.12",
     cover: assetPath("assets/project1.jpg"),
     pdf: assetPath("pdfs/POS.pdf"),
+    pages: projectPagePaths("pos", 18),
     summary: "围绕零售门店交易与进销存业务，从业务调研、流程梳理到移动端 POS 体验落地，完成自研系统 0-1 建设。"
   },
   {
@@ -33,6 +40,7 @@ export const projects = [
     time: "2023.06 - 2024.08",
     cover: assetPath("assets/project2.jpg"),
     pdf: assetPath("pdfs/joymel.pdf"),
+    pages: projectPagePaths("joymel", 14),
     summary: "面向企业商城交易链路，优化移动端下单、资产查看与业务协同体验，提升复杂业务在移动场景下的可用性。"
   },
   {
@@ -42,6 +50,7 @@ export const projects = [
     time: "2026.03 - 2026.04",
     cover: assetPath("assets/project3.jpg"),
     pdf: assetPath("pdfs/AI.pdf"),
+    pages: projectPagePaths("ai", 11),
     summary: "从企业级 AI Agent 平台的核心使用路径出发，构建设计框架、信息层级与关键任务体验。"
   }
 ];
